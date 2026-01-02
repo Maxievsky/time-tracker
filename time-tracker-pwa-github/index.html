@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#4F81BD" />
+  <title>Time Tracker</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Time Tracker</h1>
+      <p>Mehrere Zeitslots pro Tag · Kategorien · Export</p>
+    </div>
+    <button id="btnInstall" class="ghost" hidden>Installieren</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Neuer Slot</h2>
+
+      <div class="grid">
+        <label>Datum
+          <input id="date" type="date" />
+        </label>
+
+        <label>Start
+          <input id="start" type="time" />
+        </label>
+
+        <label>Ende
+          <input id="end" type="time" />
+        </label>
+
+        <label>Kategorie
+          <select id="category">
+            <option>Einsatz/Klientenarbeit</option>
+            <option>Fahrtzeit</option>
+            <option>Dokumentation</option>
+            <option>Telefon/Abstimmung</option>
+            <option>Fortbildung</option>
+            <option>Pause</option>
+            <option>Krank gearbeitet</option>
+            <option>Sonstiges</option>
+          </select>
+        </label>
+
+        <label class="row">Homeoffice
+          <span class="toggle">
+            <input id="homeoffice" type="checkbox" />
+            <span></span>
+          </span>
+        </label>
+
+        <label>Notiz
+          <input id="note" type="text" placeholder="Klient/Ort/kurz..." maxlength="80" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="btnStart" class="primary">Jetzt starten</button>
+        <button id="btnStop" class="danger" disabled>Stop</button>
+        <button id="btnAdd" class="secondary">Slot speichern</button>
+      </div>
+
+      <div class="hint" id="timerHint"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Heute</h2>
+        <div class="pill" id="todayTotal">0:00</div>
+      </div>
+      <div id="todayList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Übersicht</h2>
+        <div class="row gap">
+          <select id="monthPick"></select>
+          <button id="btnExport" class="ghost">CSV export</button>
+          <button id="btnClear" class="ghost danger-outline">Alles löschen</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Arbeitszeit</div><div class="value" id="mWork">0:00</div></div>
+        <div class="stat"><div class="label">Pause</div><div class="value" id="mBreak">0:00</div></div>
+        <div class="stat"><div class="label">Homeoffice</div><div class="value" id="mHO">0:00</div></div>
+      </div>
+
+      <div class="small">Hinweis: Daten bleiben lokal auf deinem Gerät (LocalStorage). Für Backup: CSV export.</div>
+    </section>
+  </main>
+
+  <template id="slotTpl">
+    <div class="slot">
+      <div class="slot-main">
+        <div class="slot-top">
+          <div class="slot-time"></div>
+          <div class="badge"></div>
+          <div class="badge ho" hidden>HO</div>
+        </div>
+        <div class="slot-note"></div>
+      </div>
+      <button class="x" title="Löschen">✕</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
